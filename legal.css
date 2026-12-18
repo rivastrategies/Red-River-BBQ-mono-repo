@@ -1,0 +1,108 @@
+:root {
+  --rr-red: #cc0000;
+  --rr-red-dark: #880000;
+  --rr-ink: #1a120e;
+  --rr-paper: #f6f1ea;
+  --rr-card: #fff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--rr-paper);
+  color: #2b211c;
+  font-family: "Open Sans", Arial, sans-serif;
+  line-height: 1.6;
+}
+
+.legal-header {
+  background: var(--rr-ink);
+  color: #fff;
+  padding: 1.25rem 1rem;
+}
+
+.legal-header-inner {
+  max-width: 52rem;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.legal-header img {
+  height: 4.5rem;
+  width: auto;
+}
+
+.legal-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 1rem;
+  justify-content: flex-end;
+}
+
+.legal-header a {
+  color: #fff;
+  font-family: Oswald, Arial, sans-serif;
+  font-weight: 600;
+  letter-spacing: .03em;
+  text-decoration: none;
+}
+
+.legal-header a:hover { text-decoration: underline; }
+
+.legal-main {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+
+.legal-card {
+  background: var(--rr-card);
+  border-top: 6px solid var(--rr-red);
+  border-radius: .5rem;
+  padding: 1.5rem 1.25rem 2rem;
+  box-shadow: 0 10px 30px rgba(26, 18, 14, .08);
+}
+
+h1, h2, h3 {
+  font-family: Oswald, Arial, sans-serif;
+  line-height: 1.2;
+  color: var(--rr-ink);
+}
+
+h1 { font-size: 2.4rem; margin: 0 0 .5rem; }
+h2 { font-size: 1.55rem; margin: 2rem 0 .6rem; }
+h3 { font-size: 1.2rem; margin: 1.25rem 0 .4rem; }
+
+.legal-meta { color: #5c4d44; margin-top: 0; }
+
+a { color: var(--rr-red-dark); }
+
+ul, ol { padding-left: 1.25rem; }
+li { margin: .35rem 0; }
+
+.legal-contact {
+  background: #f8efe6;
+  border-radius: .4rem;
+  padding: 1rem 1rem .5rem;
+}
+
+.legal-footer {
+  background: var(--rr-ink);
+  color: #fff;
+  text-align: center;
+  padding: 1.75rem 1rem 2rem;
+}
+
+.legal-footer a,
+.legal-footer button {
+  color: #fff;
+}
+
+@media (max-width: 640px) {
+  .legal-header-inner { align-items: flex-start; flex-direction: column; }
+  h1 { font-size: 2rem; }
+}

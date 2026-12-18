@@ -2,16 +2,8 @@
 <html lang="en">
 
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-FFGNW7YPL7"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-FFGNW7YPL7');
-</script>
-
-    <meta charset="UTF-8">
+<script src="/consent.js"></script>
+<meta charset="UTF-8">
     <link rel="icon" type="image/png" href="/league-city/images/RRBBQBrand.png">
     <script>(function () { var b = document.createElement("base"); b.href = location.hostname.includes("github.io") ? "/Red-River-BBQ-mono-repo/league-city/" : "/league-city/"; document.head.appendChild(b) })();</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1438,6 +1430,7 @@
 </head>
 
 <body class="bg-gray-100 overflow-x-hidden min-h-screen flex flex-col">
+<a class="skip-to-main" href="#main-content">Skip To Main Content</a>
 
     <!-- HEADER SECTION -->
     <header class="w-full sticky top-0 z-50">
@@ -1449,21 +1442,21 @@
                 <a href="https://order.toasttab.com/egiftcards/red-river-bbq-league-city-1911-e-main-st-suite-b"
                     target="_blank" rel="noopener noreferrer"
                     class="flex items-center hover:scale-110 transition-transform duration-300 whitespace-nowrap group">
-                    GIFT CARDS <i data-lucide="gift" class="ml-1 w-4 h-4 group-hover:animate-bounce"></i>
+                    Gift Cards <i data-lucide="gift" class="ml-1 w-4 h-4 group-hover:animate-bounce"></i>
                 </a>
                 <button onclick="openOrderModal()"
                     class="flex items-center hover:scale-110 transition-transform duration-300 whitespace-nowrap group bg-transparent border-none cursor-pointer text-white text-[11px] font-bold uppercase tracking-wider">
-                    ORDER ONLINE <i data-lucide="shopping-cart" class="ml-1 w-4 h-4 group-hover:animate-bounce"></i>
+                    Order Online <i data-lucide="shopping-cart" class="ml-1 w-4 h-4 group-hover:animate-bounce"></i>
                 </button>
                 <a href="https://www.toasttab.com/red-river-bbq-league-city-1911-e-main-st-suite-b/marketing-signup"
                     target="_blank" rel="noopener noreferrer"
                     class="flex items-center hover:scale-110 transition-transform duration-300 whitespace-nowrap group">
-                    E-CLUB <i data-lucide="mail" class="ml-1 w-4 h-4 group-hover:animate-bounce"></i>
+                    E-Club <i data-lucide="mail" class="ml-1 w-4 h-4 group-hover:animate-bounce"></i>
                 </a>
                 <a href="https://www.toasttab.com/red-river-bbq-league-city-1911-e-main-st-suite-b/rewardsSignup"
                     target="_blank" rel="noopener noreferrer"
                     class="flex items-center hover:scale-110 transition-transform duration-300 whitespace-nowrap group">
-                    REWARDS <i data-lucide="trophy" class="ml-1 w-4 h-4 group-hover:animate-bounce"></i>
+                    Rewards <i data-lucide="trophy" class="ml-1 w-4 h-4 group-hover:animate-bounce"></i>
                 </a>
             </div>
         </div>
@@ -1485,7 +1478,7 @@
                 <!-- Mobile Menu Button -->
                 <button id="mobile-menu-btn"
                     class="md:hidden flex flex-col justify-center items-center w-10 h-10 rounded-lg bg-white/10 hover:bg-white/20 transition-all"
-                    aria-label="Toggle menu">
+                    aria-label="Menu">
                     <span class="hamburger-line w-6 h-0.5 bg-white rounded transition-all duration-300"></span>
                     <span class="hamburger-line w-6 h-0.5 bg-white rounded my-1.5 transition-all duration-300"></span>
                     <span class="hamburger-line w-6 h-0.5 bg-white rounded transition-all duration-300"></span>
@@ -1667,7 +1660,7 @@
         </nav>
     </div>
 
-    <main class="flex-grow menu-board-wrap">
+    <main id="main-content" class="flex-grow menu-board-wrap">
         <h1 class="sr-only">Red River BBQ & Grill Dine-In Menu</h1>
 
         <!-- Hero Carousel -->
@@ -2210,7 +2203,15 @@
                 in Texas | <a href="https://rivastrategies.com" target="_blank" rel="nofollow noopener noreferrer"
                     class="hover:text-yellow-400 transition-colors">Riva Strategies</a></p>
         </div>
-          <p class="rr-site-policy-link" style="margin: 1rem auto 0; text-align: center; font-size: .875rem;"><a href="https://redriverrestaurants.com/privacy-policy/" style="color: inherit; text-decoration: underline;">Privacy Policy</a></p>
+          <nav class="rr-site-policy-link" aria-label="Legal" style="margin: 1rem auto 0; text-align: center; font-size: .875rem; line-height: 1.8;">
+  <a href="/privacy-policy/" style="color: inherit; text-decoration: underline;">Privacy Policy</a>
+  <span aria-hidden="true"> · </span>
+  <a href="/terms/" style="color: inherit; text-decoration: underline;">Terms Of Service</a>
+  <span aria-hidden="true"> · </span>
+  <a href="/accessibility/" style="color: inherit; text-decoration: underline;">Accessibility Statement</a>
+  <span aria-hidden="true"> · </span>
+  <button type="button" data-cookie-settings style="color: inherit; background: none; border: 0; padding: 0; font: inherit; text-decoration: underline; cursor: pointer;">Cookie Settings</button>
+</nav>
     </footer>
 
     <!-- Order Modal -->
@@ -2223,9 +2224,9 @@
             <!-- Header -->
             <div class="bg-[#cc0000] px-6 py-4 flex justify-between items-center rounded-t-lg">
                 <h2 class="text-white font-oswald font-bold text-2xl uppercase">
-                    ORDER ONLINE
+                    Order Online
                 </h2>
-                <button onclick="closeOrderModal()" class="text-white hover:bg-[#880000] p-1 rounded transition-colors">
+                <button onclick="closeOrderModal()" class="text-white hover:bg-[#880000] p-1 rounded transition-colors" aria-label="Close">
                     <i data-lucide="x" class="w-6 h-6"></i>
                 </button>
             </div>
@@ -2236,12 +2237,12 @@
                     <a href="https://order.redriverrestaurants.com/order/red-river-bbq-league-city-1911-e-main-st-suite-b"
                         class="block w-full px-4 py-3 border-b-2 border-gray-300 text-[#cc0000] font-oswald font-bold uppercase text-center hover:bg-red-50 transition-colors"
                         target="_blank" rel="nofollow noopener noreferrer">
-                        PICK-UP
+                        Pick-Up
                     </a>
                     <a href="https://order.online/store/red-river-bbq-grill-league-city-72318?hideModal=true&amp;pickup=true"
                         class="block w-full px-4 py-3 text-[#cc0000] font-oswald font-bold uppercase text-center hover:bg-red-50 transition-colors"
                         target="_blank" rel="nofollow noopener noreferrer">
-                        DELIVERY
+                        Delivery
                     </a>
                 </div>
             </div>

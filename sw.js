@@ -3,7 +3,7 @@
  * Provides client-side caching, offline support, and faster repeat visits
  */
 
-const CACHE_NAME = "redriverbbq-v2";
+const CACHE_NAME = "redriverbbq-v3";
 
 // Critical assets to cache immediately on install
 const PRECACHE_ASSETS = [
@@ -47,6 +47,15 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
   const { request } = event;
   const url = new URL(request.url);
+
+  // Never cache or replay analytics beacons.
+  if (
+    url.hostname.indexOf("googletagmanager.com") !== -1 ||
+    url.hostname.indexOf("google-analytics.com") !== -1 ||
+    url.hostname.indexOf("metricool.com") !== -1
+  ) {
+    return;
+  }
 
   // Skip non-GET requests and external resources we don't control
   if (request.method !== "GET") return;
