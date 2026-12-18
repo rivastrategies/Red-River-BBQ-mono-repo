@@ -23,15 +23,17 @@
     return clean;
   }
 
+  function trackingAllowed() {
+    return window.rrConsent && typeof window.rrConsent.granted === 'function' && window.rrConsent.granted();
+  }
+
   function trackEvent(name, params) {
+    if (!trackingAllowed()) return;
     var eventName = String(name || '').replace(/[^a-z0-9_]/g, '').slice(0, 40);
     if (!eventName) return;
     var clean = cleanParams(params);
     if (typeof window.gtag === 'function') {
       window.gtag('event', eventName, clean);
-    } else {
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push(Object.assign({ event: eventName }, clean));
     }
   }
 
@@ -137,23 +139,4 @@
     trackLead: function (type, provider) { trackEvent('generate_lead', { form_type: type, provider: provider || 'website' }); },
     trackFormError: function (type, provider) { trackEvent('form_error', { form_type: type, provider: provider || 'website' }); }
   };
-})();
-
-/* Metricool website analytics */
-(function () {
-  'use strict';
-  if (!(window.location.hostname === "redriverbbq.com" || window.location.hostname === "www.redriverbbq.com")) return;
-  var path = window.location.pathname.toLowerCase().replace(/\/+$/, '');
-  var hash = "";
-  if (path === '/katy' || path.indexOf('/katy/') === 0) hash = 'e81ee56b98ed91f5706de8dfe7c12e9e';
-  if (path === '/league-city' || path.indexOf('/league-city/') === 0) hash = 'd0caed994a84d2078905b234b80096c8';
-  if (!hash || window.__rivaMetricoolLoaded) return;
-  window.__rivaMetricoolLoaded = true;
-  var script = document.createElement('script');
-  script.src = 'https://tracker.metricool.com/resources/be.js';
-  script.async = true;
-  script.onload = function () {
-    if (window.beTracker) window.beTracker.t({ hash: hash });
-  };
-  document.head.appendChild(script);
 })();
