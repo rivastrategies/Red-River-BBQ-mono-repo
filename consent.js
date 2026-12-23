@@ -107,6 +107,7 @@
   }
 
   function granted() {
+    if (gpcOn()) return false;
     var stored = readStored();
     return !!(stored && stored.choice === 'accepted');
   }
@@ -161,10 +162,123 @@
     document.head.appendChild(script);
   }
 
+
+  /* ---- Meta Pixel 1525562062565758 (staged 2026-12-20, not live) ----
+     Loads only when the visitor explicitly chose Accept AND Global Privacy Control is off.
+     fbq('consent','revoke') is queued before init; 'grant' only after the Accept check. */
+  var META_PIXEL_ID = '1525562062565758';
+  var metaBound = false;
+  var metaPageViewSent = false;
+
+  function metaAllowed() {
+    if (navigator.globalPrivacyControl === true) return false;
+    return granted();
+  }
+
+  function metaStub(onReady) {
+    if (window.fbq && window.fbq.callMethod) { onReady(); return; }
+    if (!window.fbq) {
+      var n = window.fbq = function () {
+        n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+      };
+      if (!window._fbq) window._fbq = n;
+      n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
+    }
+    var existing = document.querySelector('script[data-rr-meta-pixel="true"]');
+    if (existing) { existing.addEventListener('load', onReady); return; }
+    var t = document.createElement('script');
+    t.async = true;
+    t.src = 'https://connect.facebook.net/en_US/fbevents.js';
+    t.setAttribute('data-rr-meta-pixel', 'true');
+    t.addEventListener('load', onReady);
+    var s = document.getElementsByTagName('script')[0];
+    s.parentNode.insertBefore(t, s);
+  }
+
+  function metaIsMenuPage() {
+    var p = location.pathname.toLowerCase();
+    return /(^|\/)[^\/]*menu[^\/]*(\/|$)/.test(p);
+  }
+
+  function metaIsDirections(href) {
+    try {
+      var u = new URL(href, location.href);
+      var h = u.hostname.toLowerCase();
+      return h === 'maps.app.goo.gl' || (h === 'goo.gl') ||
+        (h.indexOf('google.') !== -1 && (u.pathname.toLowerCase().indexOf('/maps') !== -1 || u.searchParams.has('destination')));
+    } catch (e) { return false; }
+  }
+
+  function metaTrack(name, params) {
+    if (window.__rrMetaStopped || !metaAllowed() || !window.__rrMetaInitialized || typeof window.fbq !== 'function') return;
+    window.fbq('track', name, params || {});
+  }
+
+  function metaBindEvents() {
+    if (metaBound) return;
+    metaBound = true;
+    document.addEventListener('click', function (event) {
+      var a = event.target && event.target.closest && event.target.closest('a[href]');
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      if (href.indexOf('tel:') === 0) metaTrack('Contact', { content_name: 'phone_click' });
+      else if (metaIsDirections(href)) metaTrack('Contact', { content_name: 'directions_click' });
+    }, true);
+    /* Lead is fired by the catering form success handlers via window.rrMetaLead(). */
+  }
+
+  /* Catering form handlers call this on their Formspree success path only. */
+  window.rrMetaLead = function (name) {
+    metaTrack('Lead', { content_name: name || 'catering_inquiry' });
+  };
+
+  function loadMetaPixel() {
+    if (!metaAllowed()) return;
+    metaStub(configureMetaPixel);
+  }
+
+  /* Runs only after fbevents.js has loaded: a consent command queued BEFORE the
+     library loads stops the pixel from initializing (verified locally 2026-12-20). */
+  function configureMetaPixel() {
+    if (!metaAllowed() || !(window.fbq && window.fbq.callMethod)) return;
+    window.__rrMetaStopped = false;
+    if (!window.__rrMetaInitialized) {
+      window.fbq('consent', 'revoke');
+      window.fbq('init', META_PIXEL_ID);
+      window.__rrMetaInitialized = true;
+    }
+    window.fbq('consent', 'grant');
+    if (!metaPageViewSent) {
+      metaPageViewSent = true;
+      window.fbq('track', 'PageView');
+      if (metaIsMenuPage()) window.fbq('track', 'ViewContent', { content_name: document.title, content_category: 'menu' });
+    }
+    metaBindEvents();
+  }
+
+  function clearMetaCookies() {
+    var host = location.hostname;
+    ['_fbp', '_fbc'].forEach(function (name) {
+      ['', host, '.' + host, '.' + host.replace(/^www\./, '')].forEach(function (d) {
+        document.cookie = name + '=; Path=/; Max-Age=0; SameSite=Lax' + (d ? '; Domain=' + d : '');
+      });
+    });
+  }
+
+  function stopMetaPixel() {
+    if (window.__rrMetaInitialized && typeof window.fbq === 'function') {
+      try { window.fbq('consent', 'revoke'); } catch (e) {}
+    }
+    metaPageViewSent = false;
+    window.__rrMetaStopped = true;
+    clearMetaCookies();
+  }
+  /* ---- end Meta Pixel ---- */
   function loadTrackers() {
     if (!granted()) return;
     loadGa();
     loadMetricool();
+    loadMetaPixel();
   }
 
   function stopTrackers() {
@@ -172,6 +286,7 @@
     window.gtag = function () {};
     removeTrackerScripts();
     clearNonEssentialCookies();
+    stopMetaPixel();
   }
 
   function syncBannerOffset() {
@@ -211,9 +326,9 @@
   }
 
   function bannerCopy(gpc) {
-    var text = 'We use optional analytics cookies only after you choose Accept. Decline keeps those tools off, and the site works either way.';
+    var text = 'We use optional analytics cookies and the Meta Pixel (advertising measurement) only after you choose Accept. Decline keeps those tools off, and the site works either way.';
     if (gpc) {
-      text = 'Your browser sent Global Privacy Control. We treat that signal as Decline unless you choose Accept. ' + text;
+      text = 'Your browser sent Global Privacy Control. We treat that signal as Decline so analytics and the Meta Pixel stay off while it is on. ' + text;
     }
     return text;
   }
@@ -347,6 +462,7 @@
     loadTrackers();
   } else if (existing && existing.choice === 'declined') {
     window['ga-disable-' + GA_ID] = true;
+    clearMetaCookies();
     clearNonEssentialCookies();
   }
 
