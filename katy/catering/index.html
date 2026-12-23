@@ -1340,6 +1340,7 @@
                 }
 
                 showStatus('Thank you for your catering inquiry! Our Event Coordinator will contact you shortly.', false);
+                if (typeof window.rrMetaLead === 'function') window.rrMetaLead('catering_inquiry');
                 form.reset();
             } catch (error) {
                 showStatus('Unable to send your inquiry right now. Please try again in a moment.', true);

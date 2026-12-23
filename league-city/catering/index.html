@@ -1608,6 +1608,7 @@
                     }
 
                     setCateringFormMessage('Thanks for contacting Red River BBQ about Catering. Our team will follow up shortly.');
+                    if (typeof window.rrMetaLead === 'function') window.rrMetaLead('catering_inquiry');
                     cateringForm.reset();
                 } catch (error) {
                     console.error('Catering form submission error:', error);
