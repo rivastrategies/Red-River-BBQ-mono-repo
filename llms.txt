@@ -1,0 +1,25 @@
+# Red River BBQ
+
+> Red River BBQ serves Texas barbecue at Red River BBQ & Grill in League City and Red River BBQ & Burger in Katy, Texas.
+
+## Red River BBQ & Grill League City
+
+- Address: 1911 E. Main St., Suite B, League City, TX 77573
+- Phone: (281) 332-8086
+- Hours: Sunday through Thursday 11:00 AM to 9:00 PM; Friday and Saturday 11:00 AM to 9:30 PM
+- [Location](https://redriverbbq.com/league-city/)
+- [Dine-In Menu](https://redriverbbq.com/league-city/dine-in-menu/)
+- [To-Go Menu](https://redriverbbq.com/league-city/to-go-menu/)
+- [Catering](https://redriverbbq.com/league-city/catering/)
+- [Party Room](https://redriverbbq.com/league-city/party-room/)
+
+## Red River BBQ & Burger Katy
+
+- Address: 1711 S Mason Rd, Katy, TX 77450
+- Phone: (281) 578-3800
+- Hours: Sunday through Thursday 11:00 AM to 9:00 PM; Friday and Saturday 11:00 AM to 9:30 PM
+- [Location](https://redriverbbq.com/katy/)
+- [Menu](https://redriverbbq.com/katy/menu/)
+- [To-Go Menu](https://redriverbbq.com/katy/to-go/)
+- [Catering](https://redriverbbq.com/katy/catering/)
+- [Party Room](https://redriverbbq.com/katy/party-room/)

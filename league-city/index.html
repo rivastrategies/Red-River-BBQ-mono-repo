@@ -47,32 +47,38 @@
     {
       "@type": "Organization",
       "@id": "https://redriverbbq.com/#organization",
-      "name": "Red River BBQ & Grill",
+      "name": "Red River BBQ",
       "url": "https://redriverbbq.com/",
       "logo": "https://redriverbbq.com/league-city/images/RRBBQBrand.png",
-      "description": "Red River BBQ & Grill serves authentic Texas bar-b-que in League City, TX since 2002. Family-friendly dining with smoked meats, homestyle sides, and full catering services.",
-      "sameAs": [
-        "https://www.facebook.com/profile.php?id=100063717936123"
-      ],
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "contactType": "Customer Service",
-        "telephone": "+12813328086",
-        "areaServed": "US"
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "1911 E. Main St., Suite B",
-        "addressLocality": "League City",
-        "addressRegion": "TX",
-        "postalCode": "77573",
-        "addressCountry": "US"
-      },
+      "description": "Red River BBQ serves authentic Texas bar-b-que since 2002. Family-friendly dining with smoked meats, homestyle sides, and full catering services at two Texas locations.",
       "foundingDate": "2002",
       "foundingLocation": {
         "@type": "Place",
         "name": "League City, TX"
-      }
+      },
+      "sameAs": [
+        "https://www.facebook.com/profile.php?id=100063717936123",
+        "https://www.facebook.com/profile.php?id=100053556979042"
+      ],
+      "numberOfEmployees": {
+        "@type": "QuantitativeValue",
+        "minValue": 25,
+        "maxValue": 50
+      },
+      "parentOrganization": {
+        "@type": "Organization",
+        "@id": "https://redriverrestaurants.com/#organization",
+        "name": "Red River Restaurants",
+        "url": "https://redriverrestaurants.com/"
+      },
+      "subOrganization": [
+        {
+          "@id": "https://redriverbbq.com/league-city/#restaurant"
+        },
+        {
+          "@id": "https://redriverbbq.com/katy/#restaurant"
+        }
+      ]
     },
     {
       "@type": "Restaurant",
@@ -140,6 +146,12 @@
         "DebitCard",
         "ApplePayment",
         "GooglePayment"
+      ],
+      "parentOrganization": {
+        "@id": "https://redriverbbq.com/#organization"
+      },
+      "sameAs": [
+        "https://www.facebook.com/profile.php?id=100063717936123"
       ]
     },
     {
@@ -160,7 +172,7 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What are your hours of operation?",
+          "name": "What Are Your Hours of Operation?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "We are open Sunday through Thursday from 11am to 9pm, and Friday and Saturday from 11am to 9:30pm."
@@ -168,7 +180,7 @@
         },
         {
           "@type": "Question",
-          "name": "Do you offer catering services?",
+          "name": "Do You Offer Catering Services?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Yes! Red River BBQ & Grill offers full-service catering for corporate events, weddings, parties, and more. We provide BBQ platters, action stations, boxed meals, and customized packages for groups of all sizes."
@@ -176,7 +188,7 @@
         },
         {
           "@type": "Question",
-          "name": "Can I reserve a private party room?",
+          "name": "Can I Reserve a Private Party Room?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Yes, our private party room is perfect for birthday parties, corporate meetings, and special celebrations. Contact us at (281) 332-8086 to reserve."
@@ -184,26 +196,34 @@
         },
         {
           "@type": "Question",
-          "name": "What type of BBQ do you serve?",
+          "name": "What Type of BBQ Do You Serve?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We serve authentic Texas-style BBQ including slow-smoked brisket (lean or moist), St. Louis-style ribs, pulled pork, smoked chicken, jalapeno cheese sausage, and turkey breast. All meats are smoked daily on-site."
+            "text": "We serve authentic Texas-style BBQ including slow-smoked brisket, pork ribs, pulled pork, smoked chicken, jalapeno cheese sausage, and turkey breast. Our meats are smoked low and slow over real Texas post oak wood."
           }
         },
         {
           "@type": "Question",
-          "name": "Do you accept reservations?",
+          "name": "Do You Accept Reservations?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We operate on a first-come, first-served basis for regular dining. However, reservations can be made for our private party room and large group events."
+            "text": "Reservations can be made for our private party room and large group events. Contact us at (281) 332-8086 to reserve."
           }
         },
         {
           "@type": "Question",
-          "name": "Do you offer online ordering?",
+          "name": "Do You Offer Online Ordering?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes! You can order online for pickup or delivery through DoorDash. Visit our Order page or call us at (281) 332-8086."
+            "text": "Yes. On the Red River BBQ & Grill League City page, use Pick-Up to order from order.redriverrestaurants.com or Delivery to order through order.online. You can also call (281) 332-8086."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the Red River BBQ & Grill League City Party Room Price Include the Room?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Pricing per person for the League City party room meals includes the room and non-alcoholic beverages. A 15% gratuity will be added. All party room bookings require 48 hours advance notice."
           }
         }
       ]
@@ -947,6 +967,42 @@
                         Read All 3,645 Reviews
                         <i data-lucide="arrow-right" class="w-5 h-5"></i>
                     </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="guest-questions" class="py-16 px-4 bg-gray-50 scroll-mt-48" aria-labelledby="guest-questions-heading">
+            <div class="max-w-4xl mx-auto">
+                <h2 id="guest-questions-heading" class="text-3xl md:text-5xl font-oswald font-bold text-gray-800 mb-8 text-center">Frequently Asked Questions</h2>
+                <div class="space-y-6">
+                    <article class="bg-white rounded-2xl p-6 shadow-md border border-gray-100">
+                        <h3 class="font-oswald text-xl font-bold text-gray-800 mb-3">What Are Your Hours of Operation?</h3>
+                        <p class="text-gray-600 leading-relaxed">We are open Sunday through Thursday from 11am to 9pm, and Friday and Saturday from 11am to 9:30pm.</p>
+                    </article>
+                    <article class="bg-white rounded-2xl p-6 shadow-md border border-gray-100">
+                        <h3 class="font-oswald text-xl font-bold text-gray-800 mb-3">Do You Offer Catering Services?</h3>
+                        <p class="text-gray-600 leading-relaxed">Yes! Red River BBQ &amp; Grill offers full-service catering for corporate events, weddings, parties, and more. We provide BBQ platters, action stations, boxed meals, and customized packages for groups of all sizes.</p>
+                    </article>
+                    <article class="bg-white rounded-2xl p-6 shadow-md border border-gray-100">
+                        <h3 class="font-oswald text-xl font-bold text-gray-800 mb-3">Can I Reserve a Private Party Room?</h3>
+                        <p class="text-gray-600 leading-relaxed">Yes, our private party room is perfect for birthday parties, corporate meetings, and special celebrations. Contact us at (281) 332-8086 to reserve.</p>
+                    </article>
+                    <article class="bg-white rounded-2xl p-6 shadow-md border border-gray-100">
+                        <h3 class="font-oswald text-xl font-bold text-gray-800 mb-3">What Type of BBQ Do You Serve?</h3>
+                        <p class="text-gray-600 leading-relaxed">We serve authentic Texas-style BBQ including slow-smoked brisket, pork ribs, pulled pork, smoked chicken, jalapeno cheese sausage, and turkey breast. Our meats are smoked low and slow over real Texas post oak wood.</p>
+                    </article>
+                    <article class="bg-white rounded-2xl p-6 shadow-md border border-gray-100">
+                        <h3 class="font-oswald text-xl font-bold text-gray-800 mb-3">Do You Accept Reservations?</h3>
+                        <p class="text-gray-600 leading-relaxed">Reservations can be made for our private party room and large group events. Contact us at (281) 332-8086 to reserve.</p>
+                    </article>
+                    <article class="bg-white rounded-2xl p-6 shadow-md border border-gray-100">
+                        <h3 class="font-oswald text-xl font-bold text-gray-800 mb-3">Do You Offer Online Ordering?</h3>
+                        <p class="text-gray-600 leading-relaxed">Yes. On the Red River BBQ &amp; Grill League City page, use Pick-Up to order from order.redriverrestaurants.com or Delivery to order through order.online. You can also call (281) 332-8086.</p>
+                    </article>
+                    <article class="bg-white rounded-2xl p-6 shadow-md border border-gray-100">
+                        <h3 class="font-oswald text-xl font-bold text-gray-800 mb-3">Does the Red River BBQ &amp; Grill League City Party Room Price Include the Room?</h3>
+                        <p class="text-gray-600 leading-relaxed">Yes. Pricing per person for the League City party room meals includes the room and non-alcoholic beverages. A 15% gratuity will be added. All party room bookings require 48 hours advance notice.</p>
+                    </article>
                 </div>
             </div>
         </section>
