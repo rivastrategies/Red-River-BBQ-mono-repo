@@ -237,6 +237,52 @@
         .carousel-dot.active {
             background: white !important;
         }
+        .menu-category-nav { margin: 0 0 1.25rem; }
+        .menu-category-nav ul {
+            display: flex;
+            flex-wrap: nowrap;
+            gap: 0.5rem;
+            list-style: none;
+            margin: 0;
+            padding: 0.15rem 0 0.55rem;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+        }
+        .menu-category-nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            padding: 0.45rem 0.9rem;
+            border: 2px solid #2b4f81;
+            border-radius: 999px;
+            color: #1b2a41;
+            background: #fff;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 600;
+            font-size: 0.95rem;
+            line-height: 1.2;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .menu-category-nav a:hover { background: #2b4f81; color: #fff; }
+        .menu-category-nav a:focus,
+        .menu-category-nav a:focus-visible {
+            outline: 3px solid #cc0000;
+            outline-offset: 2px;
+        }
+        .menu-section-title,
+        .side-band h3 { scroll-margin-top: 6.75rem; }
+        @media (min-width: 768px) {
+            .menu-category-nav ul { flex-wrap: wrap; overflow-x: visible; }
+            .menu-section-title,
+            .side-band h3 { scroll-margin-top: 12.75rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; }
+            .hero-slide { transition: none; }
+        }
+
     </style>
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
@@ -357,16 +403,16 @@
         <section class="relative w-full h-[600px] md:h-[800px] overflow-hidden">
             <div class="hero-carousel absolute inset-0">
                 <div class="hero-slide active">
-                    <img src="/league-city/homepagehero/Apetizers.webp" alt="Red River BBQ Appetizers" class="w-full h-full object-cover" />
+                    <img src="/league-city/homepagehero/Apetizers.webp" srcset="/league-city/homepagehero/Apetizers-480.webp 480w, /league-city/homepagehero/Apetizers-768.webp 768w, /league-city/homepagehero/Apetizers.webp 1280w" sizes="100vw" width="1280" height="886" alt="Red River BBQ Appetizers" class="w-full h-full object-cover" fetchpriority="high" decoding="async" />
                 </div>
                 <div class="hero-slide">
-                    <img src="/league-city/homepagehero/AYCE RIBS2021.webp" alt="Red River BBQ All You Can Eat Ribs" class="w-full h-full object-cover" />
+                    <img src="/league-city/homepagehero/AYCE RIBS2021.webp" srcset="/league-city/homepagehero/AYCE%20RIBS2021-480.webp 480w, /league-city/homepagehero/AYCE%20RIBS2021-768.webp 768w, /league-city/homepagehero/AYCE%20RIBS2021-1280.webp 1280w, /league-city/homepagehero/AYCE%20RIBS2021.webp 1920w" sizes="100vw" width="1920" height="1440" alt="Red River BBQ All You Can Eat Ribs" class="w-full h-full object-cover" loading="lazy" decoding="async" />
                 </div>
                 <div class="hero-slide">
                     <img src="/league-city/homepagehero/Poppers.webp" alt="Red River BBQ Poppers" class="w-full h-full object-cover" />
                 </div>
                 <div class="hero-slide">
-                    <img src="/league-city/homepagehero/Brisket Gumbo.webp" alt="Red River BBQ Brisket Gumbo" class="w-full h-full object-cover" />
+                    <img src="/league-city/homepagehero/Brisket Gumbo.webp" srcset="/league-city/homepagehero/Brisket%20Gumbo-480.webp 480w, /league-city/homepagehero/Brisket%20Gumbo-768.webp 768w, /league-city/homepagehero/Brisket%20Gumbo-1280.webp 1280w, /league-city/homepagehero/Brisket%20Gumbo.webp 1920w" sizes="100vw" width="1920" height="1440" alt="Red River BBQ Brisket Gumbo" class="w-full h-full object-cover" loading="lazy" decoding="async" />
                 </div>
             </div>
             <!-- Carousel Indicators -->
@@ -386,13 +432,34 @@
                     <p class="menu-board-title text-5xl md:text-7xl font-oswald uppercase text-center" aria-hidden="true">To-Go Menu</p>
                 </div>
 
+                <nav class="menu-category-nav" aria-label="Menu Categories">
+                    <ul>
+                        <li><a href="to-go-menu/#appetizers">Appetizers</a></li>
+                        <li><a href="to-go-menu/#salads-gumbo">Salads &amp; Gumbo</a></li>
+                        <li><a href="to-go-menu/#bar-b-que-spuds">Bar-B-Que Spuds</a></li>
+                        <li><a href="to-go-menu/#bar-b-que-plates">Bar-B-Que Plates</a></li>
+                        <li><a href="to-go-menu/#bar-b-que-sandwiches">Bar-B-Que Sandwiches</a></li>
+                        <li><a href="to-go-menu/#burgers-sandwiches">Burgers &amp; Sandwiches</a></li>
+                        <li><a href="to-go-menu/#steak-chicken">Steak &amp; Chicken</a></li>
+                        <li><a href="to-go-menu/#fish-shrimp">Fish &amp; Shrimp</a></li>
+                        <li><a href="to-go-menu/#side-choices">Side Choices</a></li>
+                        <li><a href="to-go-menu/#kids-menu">Kid's Menu</a></li>
+                        <li><a href="to-go-menu/#desserts">Desserts</a></li>
+                        <li><a href="to-go-menu/#side-orders-a-la-carte">Side Orders A La Carte</a></li>
+                        <li><a href="to-go-menu/#bar-b-que-by-the-lb">Bar-B-Que by the LB</a></li>
+                        <li><a href="to-go-menu/#family-packs">Family Packs</a></li>
+                        <li><a href="to-go-menu/#lunch-specials">Lunch Specials</a></li>
+                        <li><a href="to-go-menu/#daily-specials">Daily Specials</a></li>
+                    </ul>
+                </nav>
+
                 <!-- ===== SHEET 1: Main Menu Items ===== -->
                 <article class="menu-sheet">
                     <div class="menu-grid-2">
 
                         <!-- LEFT COLUMN -->
                         <section>
-                            <h2 class="menu-section-title">Appetizers</h2>
+                            <h2 id="appetizers" class="menu-section-title">Appetizers</h2>
                             <ul class="menu-items">
                                 <li><span><span class="name">Texas Hushpuppies</span><span class="desc">Chopped brisket, bbq sauce &amp; pepper jack cheese rolled into a ball &amp; fried</span></span><span class="price">$13.65</span></li>
                                 <li><span><span class="name">Bar-B-Que Quesadillas</span><span class="desc">Choice of bar-b-que meat, grated cheese, pico de gallo &amp; sour cream</span></span><span class="price">$14.65</span></li>
@@ -407,7 +474,7 @@
 
                             <div class="double-rule"></div>
 
-                            <h2 class="menu-section-title">Salads &amp; Gumbo</h2>
+                            <h2 id="salads-gumbo" class="menu-section-title">Salads &amp; Gumbo</h2>
                             <ul class="menu-items">
                                 <li><span><span class="name">Chicken Tender Salad</span></span><span class="price">$16.85</span></li>
                                 <li><span><span class="name">Grilled Chicken Salad</span></span><span class="price">$17.85</span></li>
@@ -421,7 +488,7 @@
 
                             <div class="double-rule"></div>
 
-                            <h2 class="menu-section-title">Bar-B-Que Spuds</h2>
+                            <h2 id="bar-b-que-spuds" class="menu-section-title">Bar-B-Que Spuds</h2>
                             <p class="menu-section-note">Jumbo Idaho potatoes, butter, cheese &amp; sour cream</p>
                             <ul class="menu-items">
                                 <li><span><span class="name">Bar-B-Que Spud</span><span class="desc">Turkey breast, smoked chicken, pulled pork, sausage or spicy sausage</span></span><span class="price">$13.75</span></li>
@@ -433,7 +500,7 @@
 
                             <div class="double-rule"></div>
 
-                            <h2 class="menu-section-title">Bar-B-Que Plates</h2>
+                            <h2 id="bar-b-que-plates" class="menu-section-title">Bar-B-Que Plates</h2>
                             <p class="menu-section-note">Includes your choice of 2 sides &amp; a dinner roll<br>Substitute 2 sides for a baked potato for $1.99</p>
                             <ul class="menu-items">
                                 <li><span><span class="name">Sausage Plate</span><span class="desc">Regular or spicy</span></span><span class="price">$17.75</span></li>
@@ -452,7 +519,7 @@
 
                         <!-- RIGHT COLUMN -->
                         <section>
-                            <h2 class="menu-section-title">Bar-B-Que Sandwiches</h2>
+                            <h2 id="bar-b-que-sandwiches" class="menu-section-title">Bar-B-Que Sandwiches</h2>
                             <p class="menu-section-note">Sub a white sourdough bun, jalapeno cheese sourdough or po-boy bun for just $.99</p>
                             <ul class="menu-items">
                                 <li><span><span class="name">Bar-B-Que Sandwich</span><span class="desc">Turkey breast, pulled pork, sausage, spicy sausage, jalapeno cheese sausage or bar-b-que chicken &mdash; 1 side / 2 sides</span></span><span class="price">$14.65 / $17.65</span></li>
@@ -465,7 +532,7 @@
 
                             <div class="double-rule"></div>
 
-                            <h2 class="menu-section-title">Burgers &amp; Sandwiches</h2>
+                            <h2 id="burgers-sandwiches" class="menu-section-title">Burgers &amp; Sandwiches</h2>
                             <p class="menu-section-note">All - LB burgers &amp; sandwiches come with French fries<br>Sub homemade onion rings +$.99</p>
                             <ul class="menu-items">
                                 <li><span><span class="name">Angus Burger</span><span class="desc">- LB 1855 Black Angus Beef, hand pressed daily</span></span><span class="price">$14.65</span></li>
@@ -481,7 +548,7 @@
 
                             <div class="double-rule"></div>
 
-                            <h2 class="menu-section-title">Steak &amp; Chicken</h2>
+                            <h2 id="steak-chicken" class="menu-section-title">Steak &amp; Chicken</h2>
                             <p class="menu-section-note">Side salad included! All steaks come w/ your choice of 2 sides &amp; a salad<br>Substitute 2 sides for a baked potato for $1.99</p>
                             <ul class="menu-items">
                                 <li><span><span class="name">1855 Black Angus Ribeye</span><span class="desc">12oz / 16oz</span></span><span class="price">$27.75 / $32.75</span></li>
@@ -495,7 +562,7 @@
 
                             <div class="double-rule"></div>
 
-                            <h2 class="menu-section-title">Fish &amp; Shrimp</h2>
+                            <h2 id="fish-shrimp" class="menu-section-title">Fish &amp; Shrimp</h2>
                             <p class="menu-section-note">Meals come w/ your choice of 2 sides<br>Substitute 2 sides for a baked potato for $1.99</p>
                             <ul class="menu-items">
                                 <li><span><span class="name">Blackened Redfish</span><span class="desc">Texas redfish fillet, blackened</span></span><span class="price">$21.75</span></li>
@@ -511,7 +578,7 @@
 
                     <!-- Side Choices Band -->
                     <div class="side-band">
-                        <h3>Side Choices</h3>
+                        <h3 id="side-choices">Side Choices</h3>
                         <div class="side-grid">
                             <span>Pinto Beans</span>
                             <span>Macaroni Salad</span>
@@ -539,7 +606,7 @@
 
                         <!-- LEFT COLUMN -->
                         <section>
-                            <h2 class="menu-section-title">Kid's Menu</h2>
+                            <h2 id="kids-menu" class="menu-section-title">Kid's Menu</h2>
                             <p class="menu-section-note">12 &amp; under</p>
                             <ul class="menu-items">
                                 <li><span><span class="name">One Meat Plate</span><span class="desc">With 2 sides &mdash; <em>with Brisket +$2</em></span></span><span class="price">$8.99</span></li>
@@ -553,7 +620,7 @@
 
                             <div class="double-rule"></div>
 
-                            <h2 class="menu-section-title">Desserts</h2>
+                            <h2 id="desserts" class="menu-section-title">Desserts</h2>
                             <p class="menu-section-note"><em>Made In-House Daily!</em></p>
                             <ul class="menu-items">
                                 <li><span><span class="name">Pecan Cobbler &amp; Ice Cream</span><span class="desc">Whole cobbler $32.99</span></span><span class="price">$7.45</span></li>
@@ -567,7 +634,7 @@
 
                             <div class="double-rule"></div>
 
-                            <h2 class="menu-section-title">Side Orders A La Carte</h2>
+                            <h2 id="side-orders-a-la-carte" class="menu-section-title">Side Orders A La Carte</h2>
                             <p class="menu-section-note">- Pint $4.25 &nbsp;|&nbsp; Pint $8.50 &nbsp;|&nbsp; Quart $13.99</p>
                             <div class="side-band" style="margin-top:0.5rem;">
                                 <div class="side-grid">
@@ -596,7 +663,7 @@
 
                             <div class="double-rule"></div>
 
-                            <h2 class="menu-section-title">Bar-B-Que by the LB</h2>
+                            <h2 id="bar-b-que-by-the-lb" class="menu-section-title">Bar-B-Que by the LB</h2>
                             <p class="menu-section-note">Includes bar-b-que sauce, pickles &amp; onions</p>
                             <div class="lb-grid">
                                 <div>
@@ -620,7 +687,7 @@
 
                         <!-- RIGHT COLUMN -->
                         <section>
-                            <h2 class="menu-section-title">Family Packs</h2>
+                            <h2 id="family-packs" class="menu-section-title">Family Packs</h2>
 
                             <p class="menu-section-note font-bold" style="color:#2b4f81;">Bar-B-Que Family Packs</p>
                             <div class="pack-item">
@@ -655,7 +722,7 @@
 
                             <div class="double-rule"></div>
 
-                            <h2 class="menu-section-title">Lunch Specials</h2>
+                            <h2 id="lunch-specials" class="menu-section-title">Lunch Specials</h2>
                             <p class="menu-section-note">Monday &#9733; Friday &nbsp; 11:00am &#9733; 3:00pm</p>
                             <ol class="lunch-list">
                                 <li><span class="lname">- LB Angus Burger w/ French Fries</span><span class="lprice">$13.65</span></li>
@@ -670,7 +737,7 @@
 
                             <div class="double-rule"></div>
 
-                            <h2 class="menu-section-title">Daily Specials</h2>
+                            <h2 id="daily-specials" class="menu-section-title">Daily Specials</h2>
                             <div class="day-row"><span class="day-label">Monday</span><span class="day-desc"> &mdash; Chicken Fried Steak, 2 sides &amp; salad bar &nbsp; $19.75</span></div>
                             <div class="day-row">
                                 <span class="day-label">Tuesday</span>
